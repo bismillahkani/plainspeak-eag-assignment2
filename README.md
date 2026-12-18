@@ -27,6 +27,7 @@ page text ──► prompt + JSON schema ──► Gemini
 | [`src/lib/gemini.js`](src/lib/gemini.js) | Gemini REST client (key in the `x-goog-api-key` header, structured JSON output) |
 | [`src/lib/explain.js`](src/lib/explain.js) | Wires prompt, Gemini, validation and progress events together |
 | [`src/lib/demo.js`](src/lib/demo.js) | Optional demo mode that breaks the first reply on purpose |
+| [`docs/CLASS_NOTES.md`](docs/CLASS_NOTES.md) | A 2-minute walk-through of the validation and retry code |
 | [`src/content.js`](src/content.js) | The floating panel, page-text extraction, highlighting and tooltips |
 | [`src/background.js`](src/background.js) | MV3 service worker: injects the panel, runs the job |
 
