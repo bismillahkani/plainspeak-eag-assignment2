@@ -1,0 +1,14 @@
+{
+  "name": "plainspeak",
+  "version": "1.0.0",
+  "description": "Chrome extension that explains page jargon with schema-validated Gemini replies and retries (EAG V4 Assignment 2).",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

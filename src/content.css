@@ -1,0 +1,21 @@
+mark.plainspeak-term {
+  background: color-mix(in srgb, var(--ps-color, #2563eb) 18%, transparent);
+  color: inherit;
+  border-bottom: 2px solid var(--ps-color, #2563eb);
+  border-radius: 3px;
+  padding: 0 2px;
+  cursor: help;
+}
+.plainspeak-tip {
+  display: none;
+  position: fixed;
+  z-index: 2147483647;
+  max-width: 290px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  font: 13px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, 0.3);
+  pointer-events: none;
+}

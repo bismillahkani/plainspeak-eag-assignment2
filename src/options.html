@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Plainspeak options</title>
+  <style>
+    body { font: 15px/1.5 system-ui, sans-serif; max-width: 520px; margin: 40px auto; color: #0f172a; }
+    label { display: block; margin-top: 16px; font-weight: 600; }
+    input { width: 100%; padding: 8px; margin-top: 4px; font: inherit; box-sizing: border-box; }
+    small { color: #64748b; }
+    button { margin-top: 20px; padding: 8px 18px; font: inherit; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
+    #status { margin-left: 10px; color: #059669; }
+  </style>
+</head>
+<body>
+  <h1>🗣️ Plainspeak</h1>
+  <p>Your key is stored only in this browser (<code>chrome.storage.local</code>) and is sent only to Google's Gemini API.</p>
+  <label for="apiKey">Gemini API key</label>
+  <input id="apiKey" type="password" autocomplete="off" placeholder="Paste your key from Google AI Studio">
+  <label for="model">Model</label>
+  <input id="model" type="text" placeholder="gemini-3.5-flash-lite">
+  <small>Leave blank for the default.</small>
+  <label for="maxRetries">Retries after a failed validation</label>
+  <input id="maxRetries" type="number" min="0" max="5" placeholder="3">
+  <label><input id="demoForceRetry" type="checkbox" style="width:auto"> Demo mode: break the first reply on purpose</label>
+  <small>Swaps one term in Gemini's first reply for one that isn't on the page, so you can see validation fail and the retry fix it. Leave off for normal use.</small>
+  <br><button id="save">Save</button><span id="status"></span>
+  <script src="options.js"></script>
+</body>
+</html>
