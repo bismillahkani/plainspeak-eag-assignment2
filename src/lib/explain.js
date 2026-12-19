@@ -12,7 +12,7 @@ export const MIN_PAGE_CHARS = 200;
 /**
  * @param {object} args
  * @param {string} args.pageText
- * @param {{apiKey?: string, model?: string, maxRetries?: number, demoForceRetry?: boolean}} args.settings
+ * @param {{apiKey?: string, model?: string, maxRetries?: number, demoForceRetry?: boolean, stream?: boolean}} args.settings
  * @param {(msg: object) => void} args.send   posts messages back to the panel
  * @param {typeof fetch} [args.fetchImpl]
  */
@@ -33,6 +33,7 @@ export async function handleExplain({ pageText, settings, send, fetchImpl = fetc
       model: settings.model || DEFAULT_MODEL,
       schema: TERMS_SCHEMA,
       systemInstruction: SYSTEM_INSTRUCTION,
+      stream: settings.stream !== false, // stream by default so the panel fills in live
       fetchImpl,
     });
     if (settings.demoForceRetry) callModel = breakFirstReply(callModel);

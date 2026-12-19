@@ -3,12 +3,12 @@
 // 1. Send the prompt (plus the schema) to the model.
 // 2. Parse the reply as JSON and validate EVERY field.
 // 3. If it fails, send the model its own reply and the exact errors, and ask
-//    it to fix them. Repeat up to `maxRetries` times.
+//    it to fix them. By default it retries once (`maxRetries` = 1).
 // 4. If it still fails, give up and tell the user honestly.
 //
 // `callModel` is injected so the loop can be tested without a network or key.
 
-export const DEFAULT_MAX_RETRIES = 3;
+export const DEFAULT_MAX_RETRIES = 1;
 
 /** Turn a raw model reply into JSON, tolerating ```json fences. */
 export function parseModelJson(text) {
@@ -34,11 +34,12 @@ export function buildRetryMessage(errors) {
 
 /**
  * @param {object} opts
- * @param {(messages: {role: "user"|"model", text: string}[]) => Promise<string>} opts.callModel
+ * @param {(messages: {role: "user"|"model", text: string}[], opts?: {onChunk?: (textSoFar: string) => void}) => Promise<string>} opts.callModel
  * @param {string} opts.prompt                     first user message
  * @param {(value: unknown) => string[]} opts.validate  returns errors; [] = valid
  * @param {number} [opts.maxRetries]               retries after the first attempt
  * @param {(event: object) => void} [opts.onAttempt] progress callback for the UI
+ *   (calling, streaming with the text so far, passed, failed, gave_up)
  * @returns {Promise<{ok: true, value: unknown, attempts: object[]} | {ok: false, errors: string[], attempts: object[]}>}
  */
 export async function runWithValidation({ callModel, prompt, validate, maxRetries = DEFAULT_MAX_RETRIES, onAttempt = () => {} }) {
@@ -49,11 +50,13 @@ export async function runWithValidation({ callModel, prompt, validate, maxRetrie
   for (let n = 1; n <= totalAttempts; n++) {
     onAttempt({ type: "calling", attempt: n, totalAttempts });
 
-    const raw = await callModel(messages);
+    const raw = await callModel(messages, {
+      onChunk: (text) => onAttempt({ type: "streaming", attempt: n, totalAttempts, text }),
+    });
     const parsed = parseModelJson(raw);
     const errors = parsed.ok ? validate(parsed.value) : [parsed.error];
 
-    const record = { attempt: n, ok: errors.length === 0, errors, raw };
+    const record = { attempt: n, ok: errors.length === 0, jsonOk: parsed.ok, errors, raw, metrics: callModel.last ?? null };
     attempts.push(record);
     onAttempt({ type: record.ok ? "passed" : "failed", attempt: n, totalAttempts, errors });
 

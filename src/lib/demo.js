@@ -6,15 +6,17 @@ export const FAKE_TERM = "flux capacitor";
 
 export function breakFirstReply(callModel) {
   let calls = 0;
-  return async (messages) => {
-    const text = await callModel(messages);
+  return async (messages, opts) => {
+    const text = await callModel(messages, opts);
     calls++;
     if (calls !== 1) return text;
     try {
       const obj = JSON.parse(text);
       if (Array.isArray(obj.terms) && obj.terms.length) {
         obj.terms[0].term = FAKE_TERM; // a term that is not on the page
-        return JSON.stringify(obj);
+        const broken = JSON.stringify(obj);
+        opts?.onChunk?.(broken, ""); // let the live view show the broken reply too
+        return broken;
       }
     } catch {
       /* already broken, leave it */

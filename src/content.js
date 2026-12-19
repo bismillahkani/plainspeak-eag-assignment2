@@ -105,6 +105,11 @@
       .log li.passed { background: #dcfce7; }
       .log li.gave_up, .log li.error { background: #fee2e2; }
       .log ul { margin: 4px 0 0 16px; padding: 0; }
+      .live { margin-top: 6px; padding: 6px 8px; border-radius: 8px; background: #0f172a; color: #e2e8f0; font: 11.5px/1.45 ui-monospace, Consolas, monospace; height: 74px; overflow: hidden; white-space: pre-wrap; word-break: break-all; display: flex; flex-direction: column; justify-content: flex-end; }
+      .live .cur { display: inline-block; width: 7px; height: 12px; background: #60a5fa; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+      @keyframes blink { 50% { opacity: 0; } }
+      .livechips { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; }
+      .livechips span { padding: 1px 7px; border-radius: 999px; background: #dbeafe; color: #1e3a8a; font-size: 11.5px; }
       .meta { margin: 12px 0 6px; color: #475569; font-size: 13px; }
       .term { padding: 8px 0; border-top: 1px solid #e2e8f0; }
       .term .name { font-weight: 600; }
@@ -140,12 +145,28 @@
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const errorList = (errors) => `<ul>${errors.slice(0, 5).map((e) => `<li>${esc(e)}</li>`).join("")}${errors.length > 5 ? `<li>…and ${errors.length - 5} more</li>` : ""}</ul>`;
 
+  // Live view of a streamed reply: the tail of the raw JSON as it arrives,
+  // plus each term as soon as its "term" field is complete.
+  let liveLi = null;
+  function showStreaming(ev) {
+    if (!liveLi) return;
+    const terms = [...ev.text.matchAll(/"term"\s*:\s*"((?:[^"\\]|\\.)*)"/g)].map((m) => m[1]);
+    const tail = ev.text.length > 160 ? "…" + ev.text.slice(-160) : ev.text;
+    liveLi.innerHTML = `✍️ Attempt ${ev.attempt} of ${ev.totalAttempts}: streaming… ${ev.text.length.toLocaleString()} characters` +
+      `<div class="live"><div>${esc(tail)}<span class="cur"></span></div></div>` +
+      (terms.length ? `<div class="livechips">${terms.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : "");
+  }
+
   function onProgress(ev) {
     if (ev.type === "calling") {
-      addLog("calling", `⏳ Attempt ${ev.attempt} of ${ev.totalAttempts}: asking Gemini…`);
+      liveLi = addLog("calling", `⏳ Attempt ${ev.attempt} of ${ev.totalAttempts}: asking Gemini…`);
+    } else if (ev.type === "streaming") {
+      showStreaming(ev);
     } else if (ev.type === "passed") {
+      if (liveLi) liveLi.innerHTML = `⏳ Attempt ${ev.attempt} of ${ev.totalAttempts}: reply received`;
       addLog("passed", `✅ Attempt ${ev.attempt}: every field passed validation`);
     } else if (ev.type === "failed") {
+      if (liveLi) liveLi.innerHTML = `⏳ Attempt ${ev.attempt} of ${ev.totalAttempts}: reply received`;
       const retry = ev.attempt < ev.totalAttempts ? " Sending the errors back and retrying." : "";
       addLog("failed", `⚠️ Attempt ${ev.attempt}: ${ev.errors.length} validation error${ev.errors.length > 1 ? "s" : ""}.${retry}${errorList(ev.errors)}`);
     } else if (ev.type === "gave_up") {

@@ -78,3 +78,25 @@ test("parseModelJson accepts ```json fences and rejects empty replies", () => {
   assert.equal(parseModelJson("").ok, false);
   assert.equal(parseModelJson(undefined).ok, false);
 });
+
+test("streamed text is passed to the UI as 'streaming' events for the right attempt", async () => {
+  const good = JSON.stringify(goodReply());
+  const callModel = async (_messages, { onChunk } = {}) => {
+    onChunk?.(good.slice(0, 20));
+    onChunk?.(good);
+    return good;
+  };
+  const events = [];
+  const res = await runWithValidation({ callModel, prompt: "p", validate, onAttempt: (e) => events.push(e) });
+  assert.equal(res.ok, true);
+  assert.deepEqual(events.map((e) => e.type), ["calling", "streaming", "streaming", "passed"]);
+  assert.equal(events[1].attempt, 1);
+  assert.equal(events[2].text, good);
+});
+
+test("retries once by default", async () => {
+  const { callModel, calls } = scriptedModel([{ ...goodReply(), reading_level: 99 }]);
+  const res = await runWithValidation({ callModel, prompt: "p", validate });
+  assert.equal(res.ok, false);
+  assert.equal(calls.length, 2);
+});

@@ -27,7 +27,7 @@ const GOOD = {
 const geminiResponse = (obj) =>
   new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: JSON.stringify(obj) }] } }] }), { status: 200 });
 
-function setup({ replies, settings = {} }) {
+function setup({ replies, settings = {}, fetchImpl: customFetch }) {
   const dom = new JSDOM(ARTICLE, { runScripts: "outside-only", pretendToBeVisual: true });
   const { window } = dom;
   // jsdom gaps
@@ -35,7 +35,7 @@ function setup({ replies, settings = {} }) {
   window.Element.prototype.scrollIntoView = () => {};
 
   let calls = 0;
-  const fetchImpl = async () => geminiResponse(replies[Math.min(calls++, replies.length - 1)]);
+  const fetchImpl = customFetch ? async (...a) => { calls++; return customFetch(...a); } : async () => geminiResponse(replies[Math.min(calls++, replies.length - 1)]);
   const finished = new Promise((resolve) => {
     window.chrome = {
       runtime: {
@@ -106,4 +106,33 @@ test("without a key the panel asks for one", async () => {
   shadow.querySelector(".go").click();
   await finished;
   assert.match(shadow.querySelector(".log").textContent, /Add your Gemini API key/);
+});
+
+test("a streamed reply shows up live in the panel before it is validated", async () => {
+  const full = JSON.stringify(GOOD);
+  const cut = full.indexOf('"basis points"') + 20; // first chunk ends after the second term
+  let release;
+  const gate = new Promise((r) => (release = r));
+  const enc = new TextEncoder();
+  const sse = (t) => enc.encode(`data: ${JSON.stringify({ candidates: [{ content: { parts: [{ text: t }] } }] })}\n\n`);
+  const fetchImpl = async (url) => {
+    assert.match(url, /streamGenerateContent\?alt=sse/);
+    const body = new ReadableStream({
+      async start(c) { c.enqueue(sse(full.slice(0, cut))); await gate; c.enqueue(sse(full.slice(cut))); c.close(); },
+    });
+    return new Response(body, { status: 200, headers: { "Content-Type": "text/event-stream" } });
+  };
+  const { window, shadow, finished } = setup({ replies: [], fetchImpl });
+  shadow.querySelector(".go").click();
+  for (let i = 0; i < 50 && !shadow.querySelector(".livechips"); i++) await new Promise((r) => setTimeout(r, 10));
+
+  const log = shadow.querySelector(".log").textContent;
+  assert.match(log, /Attempt 1 of 2: streaming/);
+  assert.deepEqual([...shadow.querySelectorAll(".livechips span")].map((s) => s.textContent), ["repo rate", "basis points"]);
+  assert.equal(window.document.querySelectorAll("mark.plainspeak-term").length, 0, "nothing is highlighted before validation");
+
+  release();
+  await finished;
+  assert.match(shadow.querySelector(".log").textContent, /Attempt 1: every field passed validation/);
+  assert.ok(window.document.querySelectorAll("mark.plainspeak-term").length >= 4);
 });

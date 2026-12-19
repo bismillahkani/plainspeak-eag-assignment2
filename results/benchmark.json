@@ -1,0 +1,592 @@
+{
+  "date": "2026-12-19T05:26:54.995Z",
+  "prices": {
+    "gemini-3.5-flash-lite": {
+      "input": 0.3,
+      "output": 2.5
+    },
+    "gemini-3.6-flash": {
+      "input": 0.75,
+      "output": 3.75
+    },
+    "gemini-3.1-flash-lite": {
+      "input": 0.25,
+      "output": 1.5
+    }
+  },
+  "summary": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "tasks": 10,
+      "success": "100%",
+      "firstTryValid": "100%",
+      "validJsonRate": "100%",
+      "parsedJsonRate": "100%",
+      "retries": 0,
+      "medianFirstTokenS": "0.58",
+      "medianTotalS": "1.40",
+      "costPerTask": 0.00097421,
+      "totalCost": 0.0097421
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "tasks": 10,
+      "success": "100%",
+      "firstTryValid": "100%",
+      "validJsonRate": "100%",
+      "parsedJsonRate": "100%",
+      "retries": 0,
+      "medianFirstTokenS": "0.61",
+      "medianTotalS": "1.57",
+      "costPerTask": 0.000672875,
+      "totalCost": 0.0067287499999999995
+    }
+  ],
+  "rows": [
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "finance-rates",
+      "domain": "financial",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 769,
+      "totalMs": 1575,
+      "tokens": {
+        "input": 240,
+        "output": 379
+      },
+      "costUsd": 0.0010195,
+      "firstErrors": [],
+      "terms": [
+        "repo rate",
+        "basis points",
+        "quantitative tightening",
+        "external benchmark",
+        "yield curve",
+        "stagflation"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "finance-ipo",
+      "domain": "financial",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 575,
+      "totalMs": 1515,
+      "tokens": {
+        "input": 230,
+        "output": 393
+      },
+      "costUsd": 0.0010515,
+      "firstErrors": [],
+      "terms": [
+        "initial public offering",
+        "oversubscribed",
+        "grey market premium",
+        "price-to-earnings multiple",
+        "lock-in period",
+        "ASBA mechanism"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "medical-afib",
+      "domain": "medical",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 634,
+      "totalMs": 1401,
+      "tokens": {
+        "input": 227,
+        "output": 310
+      },
+      "costUsd": 0.0008431000000000001,
+      "firstErrors": [],
+      "terms": [
+        "Atrial fibrillation",
+        "asymptomatic",
+        "electrocardiogram",
+        "anticoagulants",
+        "catheter ablation",
+        "CHA2DS2-VASc score"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "medical-discharge",
+      "domain": "medical",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 597,
+      "totalMs": 1611,
+      "tokens": {
+        "input": 239,
+        "output": 479
+      },
+      "costUsd": 0.0012692,
+      "firstErrors": [],
+      "terms": [
+        "community-acquired pneumonia",
+        "intravenous",
+        "consolidation",
+        "right lower lobe",
+        "oxygen saturation",
+        "dyspnea",
+        "haemoptysis",
+        "radiograph"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "legal-contract",
+      "domain": "legal",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 583,
+      "totalMs": 1119,
+      "tokens": {
+        "input": 238,
+        "output": 214
+      },
+      "costUsd": 0.0006064,
+      "firstErrors": [],
+      "terms": [
+        "force majeure",
+        "indemnify",
+        "binding arbitration"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "legal-privacy",
+      "domain": "legal",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 549,
+      "totalMs": 1212,
+      "tokens": {
+        "input": 237,
+        "output": 301
+      },
+      "costUsd": 0.0008236000000000001,
+      "firstErrors": [],
+      "terms": [
+        "legitimate interest",
+        "explicit consent",
+        "European Economic Area",
+        "standard contractual clauses",
+        "supervisory authority"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "tech-k8s",
+      "domain": "technical",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 595,
+      "totalMs": 1860,
+      "tokens": {
+        "input": 232,
+        "output": 549
+      },
+      "costUsd": 0.0014421,
+      "firstErrors": [],
+      "terms": [
+        "stateless deployment",
+        "Kubernetes",
+        "ingress controller",
+        "horizontal pod autoscaler",
+        "ConfigMaps",
+        "readiness probe",
+        "cascading timeouts",
+        "circuit breaker",
+        "pod disruption budget"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "tech-llm",
+      "domain": "technical",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 546,
+      "totalMs": 1594,
+      "tokens": {
+        "input": 237,
+        "output": 428
+      },
+      "costUsd": 0.0011411,
+      "firstErrors": [],
+      "terms": [
+        "retrieval-augmented generation",
+        "embeddings",
+        "vector database",
+        "context window",
+        "hallucination",
+        "JSON schema",
+        "latency"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "science-climate",
+      "domain": "other",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 665,
+      "totalMs": 1202,
+      "tokens": {
+        "input": 239,
+        "output": 240
+      },
+      "costUsd": 0.0006717,
+      "firstErrors": [],
+      "terms": [
+        "anthropogenic emissions",
+        "positive feedback loops",
+        "Ocean acidification",
+        "albedo",
+        "decarbonisation"
+      ]
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "task": "acronyms-gov",
+      "domain": "acronym",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 559,
+      "totalMs": 1335,
+      "tokens": {
+        "input": 238,
+        "output": 321
+      },
+      "costUsd": 0.0008738999999999999,
+      "firstErrors": [],
+      "terms": [
+        "PAN",
+        "KYC",
+        "HRA exemption",
+        "EPF",
+        "TDS",
+        "ITR",
+        "DTAA"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "finance-rates",
+      "domain": "financial",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 633,
+      "totalMs": 1643,
+      "tokens": {
+        "input": 240,
+        "output": 463
+      },
+      "costUsd": 0.0007545,
+      "firstErrors": [],
+      "terms": [
+        "repo rate",
+        "basis points",
+        "quantitative tightening",
+        "EMI",
+        "yield curve",
+        "stagflation",
+        "soft landing"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "finance-ipo",
+      "domain": "financial",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 616,
+      "totalMs": 1607,
+      "tokens": {
+        "input": 230,
+        "output": 394
+      },
+      "costUsd": 0.0006485,
+      "firstErrors": [],
+      "terms": [
+        "initial public offering",
+        "oversubscribed",
+        "grey market premium",
+        "price-to-earnings multiple",
+        "lock-in period",
+        "ASBA"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "medical-afib",
+      "domain": "medical",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 677,
+      "totalMs": 1746,
+      "tokens": {
+        "input": 227,
+        "output": 494
+      },
+      "costUsd": 0.00079775,
+      "firstErrors": [],
+      "terms": [
+        "Atrial fibrillation",
+        "asymptomatic",
+        "electrocardiogram",
+        "ventricular rate",
+        "sinus rhythm",
+        "anticoagulants",
+        "catheter ablation",
+        "CHA2DS2-VASc score"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "medical-discharge",
+      "domain": "medical",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 604,
+      "totalMs": 1440,
+      "tokens": {
+        "input": 239,
+        "output": 388
+      },
+      "costUsd": 0.00064175,
+      "firstErrors": [],
+      "terms": [
+        "community-acquired pneumonia",
+        "consolidation",
+        "oxygen saturation",
+        "dyspnea",
+        "haemoptysis",
+        "radiograph"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "legal-contract",
+      "domain": "legal",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 626,
+      "totalMs": 1355,
+      "tokens": {
+        "input": 238,
+        "output": 338
+      },
+      "costUsd": 0.0005665,
+      "firstErrors": [],
+      "terms": [
+        "force majeure",
+        "gross negligence",
+        "material breach",
+        "indemnify",
+        "binding arbitration"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "legal-privacy",
+      "domain": "legal",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 582,
+      "totalMs": 1223,
+      "tokens": {
+        "input": 237,
+        "output": 314
+      },
+      "costUsd": 0.00053025,
+      "firstErrors": [],
+      "terms": [
+        "legitimate interest",
+        "rectify",
+        "European Economic Area",
+        "standard contractual clauses",
+        "supervisory authority"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "tech-k8s",
+      "domain": "technical",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 534,
+      "totalMs": 1622,
+      "tokens": {
+        "input": 232,
+        "output": 493
+      },
+      "costUsd": 0.0007975,
+      "firstErrors": [],
+      "terms": [
+        "stateless deployment",
+        "ingress controller",
+        "horizontal pod autoscaler",
+        "readiness probe",
+        "cascading timeouts",
+        "circuit breaker",
+        "pod disruption budget"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "tech-llm",
+      "domain": "technical",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 591,
+      "totalMs": 1573,
+      "tokens": {
+        "input": 237,
+        "output": 436
+      },
+      "costUsd": 0.00071325,
+      "firstErrors": [],
+      "terms": [
+        "retrieval-augmented generation",
+        "embeddings",
+        "vector database",
+        "hallucination",
+        "JSON schema",
+        "latency",
+        "LLM-as-judge"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "science-climate",
+      "domain": "other",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 820,
+      "totalMs": 1478,
+      "tokens": {
+        "input": 239,
+        "output": 319
+      },
+      "costUsd": 0.00053825,
+      "firstErrors": [],
+      "terms": [
+        "anthropogenic",
+        "positive feedback loops",
+        "albedo",
+        "decarbonisation",
+        "carbon dioxide equivalent"
+      ]
+    },
+    {
+      "model": "gemini-3.1-flash-lite",
+      "task": "acronyms-gov",
+      "domain": "acronym",
+      "success": true,
+      "error": null,
+      "attempts": 1,
+      "firstTryValid": true,
+      "repliesParsed": 1,
+      "repliesValid": 1,
+      "firstTokenMs": 610,
+      "totalMs": 1687,
+      "tokens": {
+        "input": 238,
+        "output": 454
+      },
+      "costUsd": 0.0007405,
+      "firstErrors": [],
+      "terms": [
+        "PAN",
+        "KYC",
+        "HRA",
+        "EPF",
+        "TDS",
+        "ITR",
+        "DTAA"
+      ]
+    }
+  ]
+}
